@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Especialidad Físico-Matemático | COBAEM 03 Oacalco</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --verde:    #3b5c47;
+      --verde-dk: #243b2e;
+      --rojo:     #8b1a1a;
+      --rojo-lt:  #b22222;
+      --crema:    #f8f6f0;
+      --gris:     #e4e0d8;
+      --texto:    #1c1c1c;
+      --mono:     'JetBrains Mono', monospace;
+      --sans:     'Space Grotesk', sans-serif;
+      --serif:    'Playfair Display', serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--sans);
+      background: var(--crema);
+      color: var(--texto);
+      overflow-x: hidden;
+    }
+
+    /* ── CANVAS DE FÓRMULAS FLOTANTES ── */
+    #formula-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .fml {
+      position: absolute;
+      font-family: var(--mono);
+      font-size: clamp(0.6rem, 1vw, 0.85rem);
+      color: var(--verde);
+      opacity: 0.07;
+      white-space: nowrap;
+      animation: drift linear infinite;
+      user-select: none;
+    }
+    @keyframes drift {
+      from { transform: translateY(100vh) rotate(-5deg); }
+      to   { transform: translateY(-120vh) rotate(-5deg); }
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(36,59,46,0.97);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 2.5rem;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .nav-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: contain;
+      background: var(--rojo);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      color: white;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .nav-title {
+      color: white;
+      font-size: 0.95rem;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+    .nav-title small {
+      display: block;
+      font-weight: 300;
+      font-size: 0.72rem;
+      opacity: 0.7;
+      letter-spacing: 0.05em;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: rgba(255,255,255,0.75);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: #f4c430; }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      background: linear-gradient(155deg, var(--verde-dk) 0%, var(--verde) 55%, #1a3d28 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 7rem 2rem 4rem;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 40% at 80% 20%, rgba(139,26,26,0.25) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 60% at 10% 80%, rgba(139,26,26,0.15) 0%, transparent 60%);
+    }
+    /* Grid cuadrado tipo papel milimetrado */
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+    }
+    .hero-eyebrow {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      color: #f4c430;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+    .hero-fm {
+      font-family: var(--serif);
+      font-size: clamp(5rem, 15vw, 10rem);
+      color: white;
+      line-height: 0.9;
+      position: relative;
+      display: inline-block;
+    }
+    .hero-fm span {
+      color: var(--rojo-lt);
+      font-style: italic;
+    }
+    /* Imagen del logo si existe */
+    .hero-logo-img {
+      width: 180px;
+      max-width: 50vw;
+      margin-bottom: 1.5rem;
+      filter: drop-shadow(0 0 40px rgba(178,34,34,0.5));
+    }
+    .hero-subtitle {
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      color: rgba(255,255,255,0.75);
+      margin-top: 1.25rem;
+      font-weight: 300;
+      letter-spacing: 0.02em;
+    }
+    .hero-subtitle strong {
+      color: #f4c430;
+      font-weight: 600;
+    }
+    .hero-formula {
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.35);
+      margin-top: 2rem;
+      letter-spacing: 0.05em;
+    }
+    .hero-cta {
+      display: inline-flex;
+      gap: 1rem;
+      margin-top: 2.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .btn {
+      padding: 0.75rem 2rem;
+      border-radius: 4px;
+      font-family: var(--sans);
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: 2px solid transparent;
+    }
+    .btn-primary {
+      background: var(--rojo-lt);
+      color: white;
+      border-color: var(--rojo-lt);
+    }
+    .btn-primary:hover { background: #c92b2b; border-color: #c92b2b; }
+    .btn-outline {
+      background: transparent;
+      color: white;
+      border-color: rgba(255,255,255,0.4);
+    }
+    .btn-outline:hover { border-color: white; background: rgba(255,255,255,0.07); }
+
+    /* ── SECCIONES GENERALES ── */
+    section { position: relative; z-index: 1; }
+    .section-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+    }
+    .section-label {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--rojo);
+      margin-bottom: 0.5rem;
+    }
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      color: var(--verde-dk);
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+    .section-desc {
+      font-size: 1rem;
+      color: #555;
+      max-width: 560px;
+      line-height: 1.7;
+      margin-bottom: 2.5rem;
+    }
+
+    /* ── SEPARADOR DIAGONAL ── */
+    .divider-diagonal {
+      width: 100%;
+      height: 60px;
+      overflow: hidden;
+      line-height: 0;
+    }
+    .divider-diagonal svg { display: block; }
+
+    /* ── STRIP VERDE (¿QUÉ ES?) ── */
+    .strip-verde {
+      background: var(--verde-dk);
+      padding: 4rem 2rem;
+      color: white;
+    }
+    .strip-verde .section-title { color: white; }
+    .strip-verde .section-desc  { color: rgba(255,255,255,0.7); }
+    .strip-verde .section-label { color: #f4c430; }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1.5rem;
+      max-width: 900px;
+    }
+    .stat-box {
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 8px;
+      padding: 1.5rem 1.25rem;
+      text-align: center;
+      background: rgba(255,255,255,0.04);
+    }
+    .stat-num {
+      font-family: var(--mono);
+      font-size: 2.4rem;
+      color: #f4c430;
+      font-weight: 700;
+    }
+    .stat-lbl {
+      font-size: 0.8rem;
+      opacity: 0.65;
+      margin-top: 0.3rem;
+      line-height: 1.4;
+    }
+
+    /* ── MATERIAS (TABS) ── */
+    .tabs-section { background: var(--crema); }
+    .tabs-nav {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+    .tab-btn {
+      padding: 0.5rem 1.25rem;
+      border-radius: 4px;
+      border: 2px solid var(--gris);
+      background: white;
+      font-family: var(--sans);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: #555;
+      transition: all 0.2s;
+    }
+    .tab-btn:hover { border-color: var(--verde); color: var(--verde); }
+    .tab-btn.active { background: var(--verde); border-color: var(--verde); color: white; }
+    .tab-btn.active-rojo { background: var(--rojo); border-color: var(--rojo); color: white; }
+    .tab-btn.active-amarillo { background: #b8860b; border-color: #b8860b; color: white; }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .materias-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+    .materia-card {
+      background: white;
+      border-radius: 10px;
+      padding: 1.5rem;
+      border-left: 4px solid var(--verde);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .materia-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.1); }
+    .materia-card.roja  { border-color: var(--rojo); }
+    .materia-card.dorada { border-color: #b8860b; }
+    .materia-icon {
+      font-size: 1.8rem;
+      margin-bottom: 0.75rem;
+    }
+    .materia-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--texto);
+      margin-bottom: 0.4rem;
+    }
+    .materia-sem {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: #999;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+    .materia-topics {
+      margin-top: 0.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .topic-chip {
+      background: var(--gris);
+      border-radius: 20px;
+      font-size: 0.7rem;
+      padding: 0.2rem 0.6rem;
+      color: #555;
+    }
+
+    /* ── PROFESORES ── */
+    .prof-section { background: white; }
+    .prof-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 2rem;
+    }
+    .prof-card {
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      border: 1px solid var(--gris);
+      transition: box-shadow 0.2s;
+    }
+    .prof-card:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.14); }
+    .prof-header {
+      padding: 2rem 1.75rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .prof-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+      font-weight: 700;
+      color: white;
+      font-family: var(--sans);
+    }
+    .av-verde  { background: linear-gradient(135deg, var(--verde-dk), var(--verde)); }
+    .av-rojo   { background: linear-gradient(135deg, var(--rojo), #c92b2b); }
+    .av-dorado { background: linear-gradient(135deg, #7a5900, #b8860b); }
+    .prof-meta { flex: 1; }
+    .prof-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--texto);
+      line-height: 1.2;
+    }
+    .prof-area {
+      font-size: 0.78rem;
+      color: #888;
+      margin-top: 0.2rem;
+    }
+    .prof-body {
+      padding: 0 1.75rem 1.75rem;
+    }
+    .prof-materias-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    .prof-materias-list li {
+      font-size: 0.85rem;
+      color: #444;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .prof-materias-list li::before {
+      content: '→';
+      font-family: var(--mono);
+      color: var(--verde);
+      font-size: 0.8rem;
+    }
+    .prof-card.roja .prof-materias-list li::before  { color: var(--rojo); }
+    .prof-card.dorada .prof-materias-list li::before { color: #b8860b; }
+
+    /* ── MAPA / INFO PLANTEL ── */
+    .plantel-section { background: var(--gris); }
+    .plantel-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+    @media(max-width:700px){ .plantel-grid { grid-template-columns: 1fr; } }
+    .info-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .info-list li {
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+    }
+    .info-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--verde-dk);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+    .info-text strong { display: block; font-size: 0.85rem; color: var(--texto); }
+    .info-text span   { font-size: 0.8rem; color: #777; }
+    .map-placeholder {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 3px solid var(--verde);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+    }
+    .map-placeholder iframe {
+      width: 100%;
+      height: 320px;
+      border: none;
+      display: block;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--verde-dk);
+      color: rgba(255,255,255,0.7);
+      text-align: center;
+      padding: 2.5rem 2rem;
+      font-size: 0.85rem;
+    }
+    footer strong { color: white; }
+    footer .foot-formula {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      opacity: 0.35;
+      margin-top: 0.5rem;
+      letter-spacing: 0.08em;
+    }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:640px){
+      nav { padding: 0.65rem 1.25rem; }
+      .nav-links { gap: 1rem; }
+      .nav-links a { font-size: 0.78rem; }
+    }
+    @media(prefers-reduced-motion: reduce){
+      .fml { animation: none; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Fórmulas flotantes en el fondo -->
+<div id="formula-bg" aria-hidden="true"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <div class="nav-logo">FM</div>
+    <div class="nav-title">
+      Físico-Matemático
+      <small>COBAEM 03 — Oacalco</small>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#materias">Materias</a></li>
+    <li><a href="#profesores">Profesores</a></li>
+    <li><a href="#plantel">Plantel</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <!-- Si tienes la imagen del logo, descomenta la siguiente línea y ajusta la ruta: -->
+    <!-- <img src="logo-fm.png" alt="Logo FM" class="hero-logo-img"> -->
+    <div class="hero-eyebrow">COBAEM Plantel 03 · Oacalco</div>
+    <div class="hero-fm">F<span>M</span></div>
+    <p class="hero-subtitle">
+      Especialidad <strong>Físico-Matemático</strong><br/>
+      Donde los números explican el universo
+    </p>
+    <p class="hero-formula">∫₋∞⁺∞ f(x) dx = 1 &nbsp;|&nbsp; F = ma &nbsp;|&nbsp; P(A∪B) = P(A) + P(B) − P(A∩B)</p>
+    <div class="hero-cta">
+      <a href="#materias" class="btn btn-primary">Ver materias</a>
+      <a href="#profesores" class="btn btn-outline">Conocer profesores</a>
+    </div>
+  </div>
+</section>
+
+<!-- FRANJA VERDE: ¿Qué es la especialidad? -->
+<section class="strip-verde">
+  <div class="section-wrap" style="padding-top:3rem; padding-bottom:3rem;">
+    <div class="reveal">
+      <div class="section-label">¿Qué es?</div>
+      <h2 class="section-title">La especialidad que une<br/>el cálculo con la realidad</h2>
+      <p class="section-desc">
+        La especialidad Físico-Matemático del COBAEM 03 forma estudiantes con sólido pensamiento
+        analítico. Abarca desde el cálculo diferencial e integral, estadística y probabilidad,
+        hasta los principios de física clásica y química orgánica — todo en el mismo bachillerato.
+      </p>
+    </div>
+    <div class="stats-row reveal">
+      <div class="stat-box">
+        <div class="stat-num">3</div>
+        <div class="stat-lbl">Áreas del conocimiento</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">3</div>
+        <div class="stat-lbl">Profesores especializados</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">6</div>
+        <div class="stat-lbl">Semestres</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">∞</div>
+        <div class="stat-lbl">Aplicaciones matemáticas</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MATERIAS -->
+<section id="materias" class="tabs-section">
+  <div class="section-wrap">
+    <div class="reveal">
+      <div class="section-label">Plan de estudios</div>
+      <h2 class="section-title">Materias de la especialidad</h2>
+      <p class="section-desc">
+        Selecciona el área para explorar las materias que la conforman.
+      </p>
+    </div>
+    <div class="tabs-nav reveal">
+      <button class="tab-btn active"        onclick="switchTab('mat','active')">📐 Matemáticas</button>
+      <button class="tab-btn"               onclick="switchTab('fis','active-rojo')">⚡ Física</button>
+      <button class="tab-btn"               onclick="switchTab('qui','active-amarillo')">🧪 Química</button>
+    </div>
+
+    <!-- TAB: MATEMÁTICAS -->
+    <div id="tab-mat" class="tab-panel active">
+      <div class="materias-grid">
+
+        <div class="materia-card reveal">
+          <div class="materia-icon">📉</div>
+          <div class="materia-name">Cálculo Diferencial</div>
+          <div class="materia-sem">4° Semestre</div>
+          <div class="materia-topics">
+            <span class="topic-chip">Límites</span>
+            <span class="topic-chip">Derivadas</span>
+            <span class="topic-chip">Regla de la cadena</span>
+            <span class="topic-chip">Máximos y mínimos</span>
+          </div>
+        </div>
+
+        <div class="materia-card reveal">
+          <div class="materia-icon">∫</div>
+          <div class="materia-name">Cálculo Integral</div>
+          <div class="materia-sem">5° Semestre</div>
+          <div class="materia-topics">
+            <span class="topic-chip">Integrales indefinidas</span>
+            <span class="topic-chip">Sustitución</span>
+            <span class="topic-chip">Área bajo la curva</span>
+            <span class="topic-chip">Teorema fundamental</span>
+          </div>
+        </div>
+
+        <div class="materia-card reveal">
+          <div class="materia-icon">🎲</div>
+          <div class="materia-name">Probabilidad y Estadística</div>
+          <div class="materia-sem">3° – 4° Semestre</div>
+          <div class="materia-topics">
+            <span class="topic-chip">Medidas de tendencia central</span>
+            <span class="topic-chip">Diagramas de Venn</span>
+            <span class="topic-chip">Permutaciones</span>
+            <span class="topic-chip">Combinaciones</span>
+            <span class="topic-chip">Distribución normal</span>
+          </div>
+        </div>
+
+        <div class="materia-card reveal">
+          <div class="materia-icon">📊</div>
+          <div class="materia-name">Estadística Descriptiva</div>
+          <div class="materia-sem">3° Semestre</div>
+          <div class="materia-topics">
+            <span class="topic-chip">Media, mediana, moda</span>
+            <span class="topic-chip">Varianza</span>
+            <span class="topic-chip">Desviación estándar</span>
+            <span class="topic-chip">Histogramas</span>
+          </div>
+        </div>
+
+        <div class="materia-card reveal">
+          <div class="materia-icon">🔢</div>
+          <div class="materia-name">Álgebra y Funciones</div>
+          <div class="materia-sem">1° – 2° Semestre</div>
+          <div class="materia-topics">
+            <span class="topic-chip">Funciones algebraicas</span>
+            <span class="topic-chip">Sistemas de ecuaciones</span>
+            <span class="topic-chip">Desigualdades</span>
+            <span class="topic-chip">Polinomios</span>
+          </div>
+        </div>
+
+        <div class="materia-card reveal">
+          <div class="materia-icon">📐</div>
+          <div class="materia-name">Geometría Analítica</div>
+          <div class="materia-sem">2° Semestre</div>
+          <div class="materia-topics">
+            <span class="topic-chip">Cónicas</span>
+            <span class="topic-chip">Rectas y planos</span>
+            <span class="topic-chip">Distancia y pendiente</span>
+            <span class="topic-chip">Circunferencia</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- TAB: FÍSICA -->
+    <div id="tab-fis" class="tab-panel">
+      <div class="materias-grid">
+
+        <div class="materia-card roja reveal">
+          <div class="materia-icon">🏃</div>
+          <div class="materia-name">Física I — Mecánica</div>
+          <div class="materia-sem">3° Semestre</div>
+          <div class="materia-topics">
+            <span class="topic-chip">Cinemática</span>
+            <span class="topic-chip">Dinámica</span>
+            <span class="topic-chip">Leyes de Newton</span>
+            <span class="topic-chip">Trabajo y energía</span>
+          </div>
+        </div>
+
+        <div class="materia-card roja reveal">
+          <div class="materia-icon">⚡</div>
+          <div class="materia-name">Física II — Electromagnetismo</div>
+          <div class="materia-sem">4° Semestre</div>
+          <div class="materia-topics">
+            <span class="topic-chip">Carga eléctrica</span>
+            <span class="topic-chip">Ley de Coulomb</span>
+            <span class="topic-chip">Campo eléctrico</span>
+            <span class="topic-chip">Circuitos</span>
+          </div>
+        </div>
+
+        <div class="materia-card roja reveal">
+          <div class="materia-icon">🌊</div>
+          <div class="materia-name">Física III — Ondas y Óptica</div>
+          <div class="materia-sem">5° Semestre</div>
+          <div class="materia-topics">
+            <span class="topic-chip">Movimiento ondulatorio</span>
+            <span class="topic-chip">Sonido</span>
+            <span class="topic-chip">Reflexión</span>
+            <span class="topic-chip">Refracción</span>
+          </div>
+        </div>
+
+        <div class="materia-card roja reveal">
+          <div class="materia-icon">🌡️</div>
+          <div class="materia-name">Termodinámica</div>
+          <div class="materia-sem">5° Semestre</div>
+          <div class="materia-topics">
+            <span class="topic-chip">Temperatura y calor</span>
+            <span class="topic-chip">Leyes de la termodinámica</span>
+            <span class="topic-chip">Entropía</span>
+            <span class="topic-chip">Gases ideales</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- TAB: QUÍMICA -->
+    <div id="tab-qui" class="tab-panel">
+      <div class="materias-grid">
+
+        <div class="materia-card dorada reveal">
+          <div class="materia-icon">⚗️</div>
+          <div class="materia-name">Química I — General</div>
+          <div class="materia-sem">1° – 2° Semestre</div>
+          <div class="materia-topics">
+            <span class="topic-chip">Tabla periódica</span>
+            <span class="topic-chip">Enlace químico</span>
+            <span class="topic-chip">Reacciones</span>
+            <span class="topic-chip">Estequiometría</span>
+          </div>
+        </div>
+
+        <div class="materia-card dorada reveal">
+          <div class="materia-icon">🧬</div>
+          <div class="materia-name">Química Orgánica</div>
+          <div class="materia-sem">5° – 6° Semestre</div>
+          <div class="materia-topics">
+            <span class="topic-chip">Hidrocarburos</span>
+            <span class="topic-chip">Grupos funcionales</span>
+            <span class="topic-chip">Alcoholes y ácidos</span>
+            <span class="topic-chip">Polímeros</span>
+          </div>
+        </div>
+
+        <div class="materia-card dorada reveal">
+          <div class="materia-icon">🔬</div>
+          <div class="materia-name">Química II — Soluciones</div>
+          <div class="materia-sem">3° Semestre</div>
+          <div class="materia-topics">
+            <span class="topic-chip">Concentración</span>
+            <span class="topic-chip">Ácidos y bases</span>
+            <span class="topic-chip">pH</span>
+            <span class="topic-chip">Electrolitos</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROFESORES -->
+<section id="profesores" class="prof-section">
+  <div class="section-wrap">
+    <div class="reveal">
+      <div class="section-label">Docentes</div>
+      <h2 class="section-title">Nuestros profesores</h2>
+      <p class="section-desc">
+        Cada área de la especialidad cuenta con un profesor dedicado y experimentado.
+      </p>
+    </div>
+    <div class="prof-grid">
+
+      <!-- Marco Antonio -->
+      <div class="prof-card reveal">
+        <div class="prof-header">
+          <div class="prof-avatar av-verde">MA</div>
+          <div class="prof-meta">
+            <div class="prof-name">Marco Antonio Miranda Ramírez</div>
+            <div class="prof-area">📐 Matemáticas &amp; Estadística</div>
+          </div>
+        </div>
+        <div class="prof-body">
+          <ul class="prof-materias-list">
+            <li>Cálculo Diferencial</li>
+            <li>Cálculo Integral</li>
+            <li>Probabilidad y Estadística</li>
+            <li>Estadística Descriptiva</li>
+            <li>Álgebra y Funciones</li>
+            <li>Geometría Analítica</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Martínez Ayala -->
+      <div class="prof-card roja reveal">
+        <div class="prof-header">
+          <div class="prof-avatar av-rojo">MA</div>
+          <div class="prof-meta">
+            <div class="prof-name">Martínez Ayala Mauricio</div>
+            <div class="prof-area">⚡ Física</div>
+          </div>
+        </div>
+        <div class="prof-body">
+          <ul class="prof-materias-list">
+            <li>Física I — Mecánica</li>
+            <li>Física II — Electromagnetismo</li>
+            <li>Física III — Ondas y Óptica</li>
+            <li>Termodinámica</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Alejandra Barranco -->
+      <div class="prof-card dorada reveal">
+        <div class="prof-header">
+          <div class="prof-avatar av-dorado">AB</div>
+          <div class="prof-meta">
+            <div class="prof-name">Alejandra Barranco Aguilar</div>
+            <div class="prof-area">🧪 Química</div>
+          </div>
+        </div>
+        <div class="prof-body">
+          <ul class="prof-materias-list">
+            <li>Química I — General</li>
+            <li>Química Orgánica</li>
+            <li>Química II — Soluciones</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<center><img src=logo.png></center>
+
+
+<!-- PLANTEL -->
+<section id="plantel" class="plantel-section">
+  <div class="section-wrap">
+    <div class="reveal">
+      <div class="section-label">Dónde estamos</div>
+      <h2 class="section-title">COBAEM Plantel 03<br/>Oacalco</h2>
+    </div>
+    <div class="plantel-grid">
+      <ul class="info-list reveal">
+        <li>
+          <div class="info-icon">🏫</div>
+          <div class="info-text">
+            <strong>Nombre oficial</strong>
+            <span>Colegio de Bachilleres del Estado de Morelos — Plantel 03, Oacalco</span>
+          </div>
+        </li>
+        <li>
+          <div class="info-icon">📍</div>
+          <div class="info-text">
+            <strong>Ubicación</strong>
+            <span>Oacalco, Yautepec, Morelos, México</span>
+          </div>
+        </li>
+        <li>
+          <div class="info-icon">🎓</div>
+          <div class="info-text">
+            <strong>Nivel educativo</strong>
+            <span>Bachillerato general con especialidad</span>
+          </div>
+        </li>
+        <li>
+          <div class="info-icon">📅</div>
+          <div class="info-text">
+            <strong>Especialidad</strong>
+            <span>Físico-Matemático · 6 semestres</span>
+          </div>
+        </li>
+        <li>
+          <div class="info-icon">🌐</div>
+          <div class="info-text">
+            <strong>Institución</strong>
+            <span>COBAEM — Colegio de Bachilleres del Estado de Morelos</span>
+          </div>
+        </li>
+      </ul>
+      <div class="map-placeholder reveal">
+        <iframe
+          title="Mapa COBAEM 03 Oacalco"
+          loading="lazy"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3774.5!2d-99.069!3d18.93!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85ce73a6b9f9c5d7%3A0x1234abcd!2sOacalco%2C+Yautepec%2C+Morelos!5e0!3m2!1ses!2smx!4v1"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong>Especialidad Físico-Matemático</strong> · COBAEM Plantel 03 — Oacalco, Morelos</p>
+  <p style="margin-top:0.4rem; opacity:0.6;">Colegio de Bachilleres del Estado de Morelos &copy; 2025</p>
+  <p class="foot-formula">lim(x→∞) conocimiento = ∞ &nbsp;|&nbsp; d/dx[esfuerzo] = éxito</p>
+</footer>
+
+<script>
+  /* ── FÓRMULAS FLOTANTES ── */
+  const formulas = [
+    'f\'(x) = lim(h→0) [f(x+h)−f(x)]/h',
+    '∫ xⁿ dx = xⁿ⁺¹/(n+1) + C',
+    'P(A|B) = P(A∩B)/P(B)',
+    'σ² = Σ(xᵢ−μ)²/N',
+    'F = ma',
+    'E = mc²',
+    'ΔU = Q − W',
+    'C(n,r) = n! / r!(n−r)!',
+    'P(n,r) = n! / (n−r)!',
+    'P(A∪B) = P(A)+P(B)−P(A∩B)',
+    'a² + b² = c²',
+    'e^(iπ) + 1 = 0',
+    'v = v₀ + at',
+    'x = x₀ + v₀t + ½at²',
+    'λ = h/mv',
+    'pH = −log[H⁺]',
+    'C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂',
+    'n₁sinθ₁ = n₂sinθ₂',
+    '∇²φ = 0',
+    'μ = Σxᵢ/n',
+  ];
+  const bg = document.getElementById('formula-bg');
+  for (let i = 0; i < 18; i++) {
+    const el = document.createElement('div');
+    el.className = 'fml';
+    el.textContent = formulas[i % formulas.length];
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.animationDuration = (18 + Math.random() * 24) + 's';
+    el.style.animationDelay    = -(Math.random() * 30) + 's';
+    el.style.fontSize = (0.6 + Math.random() * 0.4) + 'rem';
+    bg.appendChild(el);
+  }
+
+  /* ── TABS ── */
+  const tabMap = { mat:'active', fis:'active-rojo', qui:'active-amarillo' };
+  function switchTab(id, cls) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    document.querySelectorAll('.tab-btn').forEach((b, i) => {
+      b.classList.remove('active','active-rojo','active-amarillo');
+    });
+    event.currentTarget.classList.add(cls);
+    // re-trigger reveal on newly visible cards
+    document.querySelectorAll('#tab-'+id+' .reveal').forEach(el => {
+      el.classList.add('visible');
+    });
+  }
+
+  /* ── SCROLL REVEAL ── */
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
